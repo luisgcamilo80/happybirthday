@@ -1,0 +1,191 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #282a36;
+    color: #f8f8f2;
+    font-family: 'Fira Code', monospace;
+    display: block; /* antes era flex */
+    padding-top: 50px; /* para separar del borde superior */
+}
+.main-container {
+    text-align: center;
+     display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    gap: 40px;  
+}
+
+.login-container {
+    background-color: #44475a;  /* un gris oscuro para diferenciar */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #bd93f9;
+    text-align: center;
+    width: 300px;
+     margin-top: 70px;
+}
+
+/* Título */
+.login-container h2 {
+    margin-bottom: 30px;
+    color: #bd93f9;
+}
+
+/* Inputs */
+.login-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    background-color: #6272a4;  /* fondo input oscuro */
+    color: #f8f8f2;
+    font-size: 16px;
+     font-family: 'Fira Code', monospace;
+}
+
+/* Placeholder color */
+.login-container input::placeholder {
+    color: #f8f8f2;
+    opacity: 0.7;
+}
+
+/* Botón */
+.login-container button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #bd93f9;
+    color: #282a36;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+     font-family: 'Fira Code', monospace;
+}
+
+.login-container button:hover {
+    background-color: #ff79c6;
+}
+.main-container {
+    text-align: center; /* los elementos dentro se centran horizontalmente */
+}
+
+h1, h2 {
+    color: #bd93f9;  /* morado neón suave */
+}
+
+h1.titulo {
+    color: #bd93f9;      /* mismo color que el texto normal */
+    text-align: center;
+    animation: palpitacion 0.7s infinite alternate;
+    cursor: default;      /* opcional, ya no es interactivo */
+}
+
+@keyframes palpitacion {
+    0% {
+        transform: scale(1);       /* tamaño normal */
+    }
+    50% {
+        transform: scale(1.05);    /* se agranda un poco */
+    }
+    100% {
+        transform: scale(1);       /* vuelve al tamaño normal */
+    }
+}
+
+
+.login-container h2 {
+    color: #bd93f9;
+    margin-bottom: 30px;
+    animation: palpitacion 0.7s infinite alternate;
+}
+
+/* Animación de palpitación */
+@keyframes palpitacion {
+    0% {
+        transform: scale(1);       /* tamaño normal */
+    }
+    50% {
+        transform: scale(1.05);    /* se agranda un poco */
+    }
+    100% {
+        transform: scale(1);       /* vuelve al tamaño normal */
+    }
+}
+
+.footer {
+    width: 100%;
+    padding: 15px;
+    background-color: #44475a;
+    color: #f8f8f2;
+    text-align: center;
+    font-family: 'Fira Code', monospace;
+    position: relative; /* ya no fixed */
+    margin-top: 175px;   /* separa el footer del contenido */
+}
+
+
+/* Animación para desvanecer el login */
+.fade-out {
+    animation: fadeOut 0.8s ease forwards;
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+#orbitContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 350px;
+  height: 350px;
+  display: none;
+  animation: spin 20s linear infinite;
+}
+
+#orbitContainer.show {
+  display: block;
+}
+
+.orbit-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+  transform-origin: -150px center;
+}
+
+@keyframes spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+
+#starsCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;        /* OCULTO AL INICIO */
+    transition: opacity 1.5s ease;
+}
+
+#starsCanvas.show {
+    opacity: 1;        /* SE VE DESPUÉS DEL LOGIN */
+}
